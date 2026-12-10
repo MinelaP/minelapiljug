@@ -365,3 +365,22 @@ footer{text-align:center;padding:1.4rem var(--pad);font-size:.9rem;border-top:1p
 /* Potpuno uklanja dugme za zvuk na mutiranom videu */
 video.hard-muted::-webkit-media-controls-mute-button,
 video.hard-muted::-webkit-media-controls-volume-slider{display:none!important}
+/* Slike u telefonima se vide CIJELE bez odsijecanja rubova */
+.phone[data-type="image"] .ph{
+  background:var(--frame);
+  padding:8px;
+}
+.phone[data-type="image"] .ph img{
+  object-fit:contain;
+  padding:18px 6px 8px;
+}
+
+/* Kad se slika otvori u velikom telefonu (lightbox), također se vidi cijela */
+.lb-phone:has(img){
+  background:var(--frame);
+}
+.lb-phone img{
+  object-fit:contain;
+  padding:24px 10px 12px;
+}
+.ph img,.ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%}
