@@ -68,7 +68,7 @@ section{
 
 /* Slike, videi i lukovi */
 .ph{position:relative;display:grid;place-items:center;background:linear-gradient(160deg,var(--ph2),var(--ph1));color:var(--frame);overflow:hidden}
-.ph img,.ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph img,.ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%}
 .ph figcaption{font-size:.75rem;padding:.3rem;text-align:center;z-index:1;align-self:start;margin-top:2.2rem}
 .ph img:not([data-broken])~figcaption,.ph video:not([data-broken])~figcaption{display:none}
 .arch{
@@ -153,7 +153,7 @@ section{
   transition:transform .25s ease, box-shadow .25s ease;
 }
 .phone:hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(74,46,50,.22)}
-.phone .ph{height:100%;width:100%;display:grid;place-items:center}
+.phone .ph{height:100%;width:100%;display:grid;place-items:center;background:var(--ink);padding:0}
 .phone::before{content:"";position:absolute;top:7px;left:50%;width:34%;height:8px;border-radius:8px;background:var(--ink);transform:translateX(-50%);z-index:3}
 .play-badge{
   position:relative;
@@ -171,6 +171,15 @@ section{
   transition:transform .2s ease;
 }
 .phone:hover .play-badge{transform:scale(1.12)}
+
+/* Rotacija slike farmerki (13.jpeg) za 90 stepeni udesno */
+.phone img[src*="13.jpeg"]{
+  transform:rotate(90deg) scale(1.78);
+  object-position:center center;
+}
+.lb-phone img[src*="13.jpeg"]{
+  transform:rotate(90deg);
+}
 
 /* Services */
 .services{grid-template-columns:1.2fr 0.8fr}
@@ -263,6 +272,29 @@ form button:hover{opacity:.9;transform:translateY(-1px)}form button:disabled{opa
 }
 .lb-phone video,
 .lb-phone img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* Kad se slika klikne u lightboxu, otvara se cijela u prirodnoj proporciji */
+.lb-phone:has(img){
+  height:auto;
+  width:auto;
+  max-width:min(90vw, 520px);
+  max-height:84svh;
+  aspect-ratio:auto;
+  border-radius:24px;
+  background:var(--frame);
+}
+.lb-phone:has(img)::before{display:none}
+.lb-phone img{
+  width:auto;
+  height:auto;
+  max-width:100%;
+  max-height:82svh;
+  object-fit:contain;
+}
+
+/* Potpuno uklanja dugme za zvuk na mutiranom videu */
+video.hard-muted::-webkit-media-controls-mute-button,
+video.hard-muted::-webkit-media-controls-volume-slider{display:none!important}
 
 footer{text-align:center;padding:1.4rem var(--pad);font-size:.9rem;border-top:1px solid color-mix(in srgb,var(--accent) 15%,transparent)}
 
@@ -362,25 +394,3 @@ footer{text-align:center;padding:1.4rem var(--pad);font-size:.9rem;border-top:1p
   .lb-phone{height:76svh;border-width:6px;border-radius:30px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-/* Potpuno uklanja dugme za zvuk na mutiranom videu */
-video.hard-muted::-webkit-media-controls-mute-button,
-video.hard-muted::-webkit-media-controls-volume-slider{display:none!important}
-/* Slike u telefonima se vide CIJELE bez odsijecanja rubova */
-.phone[data-type="image"] .ph{
-  background:var(--frame);
-  padding:8px;
-}
-.phone[data-type="image"] .ph img{
-  object-fit:contain;
-  padding:18px 6px 8px;
-}
-
-/* Kad se slika otvori u velikom telefonu (lightbox), također se vidi cijela */
-.lb-phone:has(img){
-  background:var(--frame);
-}
-.lb-phone img{
-  object-fit:contain;
-  padding:24px 10px 12px;
-}
-.ph img,.ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%}
