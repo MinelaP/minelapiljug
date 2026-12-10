@@ -52,6 +52,22 @@ document.querySelectorAll('.phone').forEach(el=>{
       v.controls=true;
       v.autoplay=true;
       v.playsInline=true;
+      if(el.dataset.muted==='true'){
+        v.classList.add('hard-muted');
+        v.setAttribute('muted','');
+        v.muted=true;
+        v.defaultMuted=true;
+        v.volume=0;
+        const lockMute=()=>{
+          if(!v.muted || v.volume!==0){
+            v.muted=true;
+            v.volume=0;
+          }
+        };
+        v.addEventListener('volumechange',lockMute);
+        v.addEventListener('play',lockMute);
+        v.addEventListener('loadedmetadata',lockMute);
+      }
       phoneFrame.appendChild(v);
     }else{
       const img=el.querySelector('img');

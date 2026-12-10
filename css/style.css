@@ -362,3 +362,6 @@ footer{text-align:center;padding:1.4rem var(--pad);font-size:.9rem;border-top:1p
   .lb-phone{height:76svh;border-width:6px;border-radius:30px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* Potpuno uklanja dugme za zvuk na mutiranom videu */
+video.hard-muted::-webkit-media-controls-mute-button,
+video.hard-muted::-webkit-media-controls-volume-slider{display:none!important}
