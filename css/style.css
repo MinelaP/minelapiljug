@@ -83,10 +83,53 @@ section{
 }
 .arch.small{max-width:340px;max-height:66svh}
 
-/* About, Services, Contact */
-.about,.services,.contact{display:grid;gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
-.about{grid-template-columns:0.9fr 1.1fr}
-.about p{font-size:1.05rem;max-width:54ch;margin-bottom:.95rem;line-height:1.7}
+/* About Me kolaž (kao na primjeru: naslov About Me preko lijeve slike + portret u luku dolje desno) */
+.about{
+  display:grid;
+  grid-template-columns:1.05fr 0.95fr;
+  gap:clamp(2rem,4.5vw,4rem);
+  align-items:center;
+}
+.about-collage{
+  position:relative;
+  width:100%;
+  max-width:490px;
+  min-height:490px;
+  justify-self:center;
+  padding-top:1.4rem;
+}
+.about-overlay-title{
+  position:absolute;
+  top:2.1rem;
+  left:0;
+  z-index:4;
+  font-size:clamp(2.6rem,4.8vw,3.9rem);
+  margin:0;
+  padding:.18rem 1.35rem .18rem .85rem;
+  background:color-mix(in srgb,var(--bg) 92%,transparent);
+  letter-spacing:.01em;
+}
+.about-main{
+  width:68%;
+  margin-left:1.2rem;
+  aspect-ratio:3/4.3;
+  border:0;
+  box-shadow:0 16px 38px rgba(74,46,50,.14);
+  z-index:1;
+}
+.about-inset{
+  position:absolute;
+  right:0;
+  bottom:-8px;
+  width:54%;
+  max-width:255px;
+  max-height:none;
+  border:14px solid var(--bg);
+  border-bottom:0;
+  box-shadow:none;
+  z-index:3;
+}
+.about-text p{font-size:1.05rem;max-width:52ch;margin-bottom:1.05rem;line-height:1.72}
 
 /* Karusel sa strelicama lijevo i desno */
 .gallery-sec{align-items:stretch}
@@ -182,11 +225,55 @@ section{
 }
 
 /* Services */
-.services{grid-template-columns:1.2fr 0.8fr}
-.services h3{font-size:1.15rem;margin-bottom:.7rem;font-family:Jost,sans-serif;text-transform:uppercase;letter-spacing:.08em;font-weight:500}
-.services ul{list-style:none;padding:0}
-.services li{font-family:Italiana,serif;font-size:clamp(1.6rem,3.2vw,2.2rem);line-height:1.3;padding:.35rem 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}
-.tilt{aspect-ratio:1;width:100%;max-width:360px;max-height:58svh;justify-self:center;transform:rotate(3deg);border:10px solid var(--frame);box-shadow:0 14px 34px color-mix(in srgb,var(--ink) 18%,transparent)}
+.services,.contact{display:grid;gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+.services{grid-template-columns:1.35fr 0.65fr}
+.services h3{font-size:.98rem;margin-bottom:.85rem;font-family:Jost,sans-serif;text-transform:uppercase;letter-spacing:.08em;font-weight:500;line-height:1.45}
+.service-list{
+  list-style:none;
+  padding:0;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  column-gap:1.8rem;
+}
+.service-list li{
+  font-family:Italiana,serif;
+  font-size:clamp(1.25rem,2.1vw,1.55rem);
+  line-height:1.25;
+  padding:.5rem 0;
+  border-bottom:1px solid color-mix(in srgb,var(--ink) 16%,transparent);
+}
+.niches-block{
+  margin-top:1.15rem;
+  padding:.85rem 1.1rem;
+  background:color-mix(in srgb,var(--frame) 72%,transparent);
+  border-left:3px solid var(--accent);
+  border-radius:0 12px 12px 0;
+}
+.niche-label{
+  display:block;
+  font-size:.72rem;
+  font-weight:500;
+  text-transform:uppercase;
+  letter-spacing:.14em;
+  color:var(--accent);
+  margin-bottom:.25rem;
+}
+.niches{
+  font-size:.98rem;
+  font-weight:400;
+  color:var(--ink);
+  letter-spacing:.02em;
+}
+.tilt{
+  aspect-ratio:3/4;
+  width:100%;
+  max-width:340px;
+  max-height:60svh;
+  justify-self:center;
+  transform:rotate(3deg);
+  border:10px solid var(--frame);
+  box-shadow:0 14px 34px color-mix(in srgb,var(--ink) 18%,transparent);
+}
 
 /* Contact */
 .contact{grid-template-columns:0.85fr 1.15fr}
@@ -303,6 +390,7 @@ footer{text-align:center;padding:1.4rem var(--pad);font-size:.9rem;border-top:1p
   section{min-height:auto;padding:3.2rem var(--pad)}
   .phones{grid-auto-columns:calc((100% - 1.2rem) / 2.2)}
   .about,.services,.contact{grid-template-columns:1fr}
+  .about-collage{max-width:420px;min-height:430px;margin-bottom:1rem}
 }
 
 /* Mobilni uređaji */
@@ -344,12 +432,23 @@ footer{text-align:center;padding:1.4rem var(--pad);font-size:.9rem;border-top:1p
   .blob{width:88%;left:6%;top:3%;height:54%}
 
   .about{
-    gap:1.3rem;
+    gap:1.6rem;
     text-align:center;
     background:color-mix(in srgb,var(--frame) 48%,transparent);
   }
-  .arch.small{width:64%;max-width:230px;max-height:40svh;border-width:7px;margin:0 auto}
-  .about p{font-size:.98rem;line-height:1.65;margin:0 auto .8rem}
+  .about-collage{
+    max-width:330px;
+    min-height:345px;
+    margin:0 auto .5rem;
+  }
+  .about-overlay-title{
+    top:1.6rem;
+    font-size:2.3rem;
+    padding:.12rem .9rem .12rem .6rem;
+  }
+  .about-main{width:68%;margin-left:.7rem}
+  .about-inset{width:54%;border-width:10px;bottom:-6px}
+  .about-text p{font-size:.98rem;line-height:1.65;margin:0 auto .8rem}
 
   .carousel-wrap{display:block;position:relative}
   .side-arrow{
@@ -372,8 +471,10 @@ footer{text-align:center;padding:1.4rem var(--pad);font-size:.9rem;border-top:1p
     text-align:center;
     background:color-mix(in srgb,var(--frame) 48%,transparent);
   }
-  .services h3{font-size:.95rem;letter-spacing:.1em}
-  .services li{font-size:1.6rem;padding:.38rem 0}
+  .services h3{font-size:.9rem;letter-spacing:.08em}
+  .service-list{grid-template-columns:1fr}
+  .service-list li{font-size:1.45rem;padding:.4rem 0}
+  .niches-block{border-left:0;border-top:2px solid var(--accent);border-radius:12px}
   .tilt{width:70%;max-width:245px;max-height:none;border-width:8px;transform:rotate(2.5deg)}
 
   .contact{gap:1rem;border-bottom:0;padding-bottom:2rem}
